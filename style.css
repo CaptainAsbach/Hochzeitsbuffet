@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{--paper:#eee9dd;--paper2:#f7f4ed;--ink:#25231f;--muted:#777166;--line:#d8d0c1;--green:#536b59;--green2:#e3e9df}
+body{margin:0;background:#e5dfd2;color:var(--ink);font-family:"DM Sans",sans-serif}
+.page{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 45px #443b2b18}
+.hero{padding:68px 24px 54px;text-align:center;background:linear-gradient(#eee9dded,#eee9dded),radial-gradient(#9b927e 0.6px,transparent .6px);background-size:auto,9px 9px}
+.date,.eyebrow,footer small{font-family:"DM Mono",monospace;letter-spacing:.13em;font-size:11px}
+.hero h1{font-family:"Parisienne",cursive;font-weight:400;font-size:clamp(54px,12vw,88px);line-height:1.12;margin:38px 0 10px}
+.hero h1 span{font-size:.72em}
+.rule{height:1px;width:92px;background:#a89f8f;margin:18px auto}
+.intro{font-family:"Playfair Display",serif;font-size:17px;line-height:1.8;color:#615b50}
+.place{font-family:"DM Mono",monospace;font-size:12px;line-height:2;letter-spacing:.14em;margin-top:30px}
+.content{padding:52px clamp(18px,5vw,48px) 25px;background:var(--paper2)}
+.section-heading{text-align:center}
+.eyebrow{color:var(--green)}
+h2{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(27px,6vw,36px);margin:10px 0}
+.section-heading p,.form-intro{color:var(--muted);font-size:14px;line-height:1.6}
+.tabs{display:flex;gap:8px;margin:34px 0 14px;border-bottom:1px solid var(--line)}
+.tab{flex:1;background:transparent;border:0;border-bottom:2px solid transparent;padding:14px 8px 13px;font:500 15px "DM Sans";color:var(--muted);cursor:pointer}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+.notice{display:flex;align-items:center;gap:9px;background:#eeeae1;border:1px solid #e1dbcf;border-radius:8px;padding:11px 13px;font-size:12px;color:#756e62;line-height:1.4}
+.notice-dot{width:7px;height:7px;border-radius:50%;background:#a28b55;flex:none}
+.toolbar{display:flex;gap:10px;margin:22px 0 16px}
+.search-wrap{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:7px;padding:0 11px;min-width:0;flex:1;color:#837b6e}
+.search-wrap input{border:0;outline:0;width:100%;padding:12px 0;background:transparent;font:14px "DM Sans";color:var(--ink)}
+.add-button,.submit-button{border:0;background:var(--green);color:white;border-radius:7px;padding:0 15px;font:500 13px "DM Sans";cursor:pointer;white-space:nowrap}
+.add-button span{font-size:18px;vertical-align:-1px;margin-right:3px}
+.items{display:grid;gap:10px}
+.item{background:white;border:1px solid #e5dfd4;border-radius:8px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item-title{font-family:"Playfair Display",serif;font-size:17px}
+.item-meta{font-size:12px;color:var(--muted);margin-top:5px}
+.status{font-size:11px;border-radius:20px;padding:6px 10px;white-space:nowrap;background:#e8eee5;color:#50664f}
+.status.taken{background:#eeeae2;color:#81796b}
+.empty{text-align:center;padding:32px 12px;color:var(--muted);font-size:14px}
+footer{text-align:center;padding:48px 0 22px;color:#71695d}
+footer .heart{font-size:22px;color:#8b776a}
+footer p{font-family:"Playfair Display",serif;font-size:18px}
+footer small{font-size:9px}
+dialog{border:0;border-radius:12px;padding:0;width:min(92vw,490px);box-shadow:0 20px 70px #0004;background:var(--paper2);color:var(--ink)}
+dialog::backdrop{background:#201d19a6;backdrop-filter:blur(3px)}
+#entryForm{padding:30px;position:relative}
+.close{position:absolute;right:17px;top:13px;border:0;background:none;font-size:28px;color:var(--muted);cursor:pointer}
+#entryForm h2{margin-top:8px}
+#entryForm label{display:block;font-size:12px;color:#5f594f;margin-top:18px}
+#entryForm input,#entryForm select{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:6px;background:white;font:14px "DM Sans";color:var(--ink)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-button{width:100%;padding:14px;margin-top:24px}
+.privacy{font-size:10px;color:var(--muted);line-height:1.5;text-align:center}
+@media(max-width:520px){.hero{padding-top:54px}.toolbar{flex-direction:column}.add-button{padding:13px}.form-row{grid-template-columns:1fr}#entryForm{padding:25px 20px}}
