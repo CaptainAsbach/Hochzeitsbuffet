@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>Mitbringbuffet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="app">
+      <header class="heading">
+        <h1>Mitbringbuffet</h1>
+        <p>Was wird mitgebracht – und was ist noch frei?</p>
+      </header>
+
+      <nav class="tabs" aria-label="Buffet-Bereiche">
+        <button class="tab active" type="button" data-section="snacks">Häppchen</button>
+        <button class="tab" type="button" data-section="sides">Salate &amp; Nachtisch</button>
+      </nav>
+
+      <div id="connection" class="connection" role="status">
+        <span class="dot"></span><span id="connectionText">Verbindung wird hergestellt …</span>
+      </div>
+
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Einträge durchsuchen …" aria-label="Einträge durchsuchen">
+        <button id="openForm" class="primary" type="button">＋ Beitrag eintragen</button>
+      </div>
+
+      <div id="entries" class="entries" aria-live="polite">
+        <p class="empty">Die gemeinsame Liste wird geladen …</p>
+      </div>
+      <footer>Vielen Dank fürs Mitbringen!</footer>
+    </section>
+  </main>
+
+  <dialog id="entryDialog">
+    <form id="entryForm">
+      <button id="closeForm" class="close" type="button" aria-label="Schließen">×</button>
+      <p class="eyebrow">MITBRINGEN</p>
+      <h2>Dein Beitrag</h2>
+      <label>Was möchtest du mitbringen?
+        <input id="item" type="text" maxlength="90" required placeholder="z. B. Tomate-Mozzarella-Spieße">
+      </label>
+      <label>Kategorie
+        <select id="category" required></select>
+      </label>
+      <label>Menge / Stückzahl
+        <input id="amount" type="text" maxlength="40" placeholder="z. B. 20 Stück oder 1 Schüssel">
+      </label>
+      <button id="saveEntry" class="primary submit" type="submit">Beitrag eintragen</button>
+      <p class="hint">Dein Beitrag erscheint anschließend für alle in der gemeinsamen Liste.</p>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
