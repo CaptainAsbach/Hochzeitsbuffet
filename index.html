@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mitbringbuffet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="app">
+      <header class="heading">
+        <h1>Mitbringbuffet</h1>
+        <p>Was wird mitgebracht – und was wird noch benötigt?</p>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-section="snacks" type="button">Häppchen</button>
+        <button class="tab" data-section="sides" type="button">Salate &amp; Nachtisch</button>
+      </nav>
+
+      <div class="status-row">
+        <div id="connection" class="connection" data-state="loading">
+          <span class="dot"></span>
+          <span id="connectionText">Verbindung wird hergestellt …</span>
+        </div>
+        <button id="editModeToggle" class="edit-mode-toggle" type="button" aria-pressed="false">
+          <span class="edit-mode-mark">!</span>
+          <span id="editModeLabel">Bearbeitungsmodus</span>
+        </button>
+      </div>
+
+      <section class="progress-panel">
+        <h2>Noch benötigt</h2>
+        <div id="progressCards" class="progress-cards"></div>
+      </section>
+
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Einträge durchsuchen …" aria-label="Einträge durchsuchen">
+        <button id="openForm" class="primary" type="button">＋ Beitrag eintragen</button>
+      </div>
+
+      <div id="entries" class="entries">
+        <p class="empty">Die gemeinsame Liste wird geladen …</p>
+      </div>
+
+      <footer>
+        <p>Vielen Dank fürs Mitbringen!</p>
+        <details class="advanced-details">
+          <summary>Erweiterte Funktionen</summary>
+          <div class="advanced-actions">
+            <button id="exportExcel" class="feature-action" type="button">Excel-Auswertung</button>
+          </div>
+        </details>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="entryDialog">
+    <form id="entryForm">
+      <button id="closeForm" class="close" type="button" aria-label="Schließen">×</button>
+      <p class="eyebrow">MITBRINGEN</p>
+      <h2>Dein Beitrag</h2>
+      <label>Dein Name
+        <input id="guestName" maxlength="60" required placeholder="Vor- und Nachname">
+      </label>
+      <label>Was möchtest du mitbringen?
+        <input id="item" maxlength="90" required placeholder="z. B. Tomate-Mozzarella-Spieße">
+      </label>
+      <label>Kategorie
+        <select id="category" required></select>
+      </label>
+      <button id="saveEntry" class="primary submit" type="submit">Beitrag eintragen</button>
+    </form>
+  </dialog>
+
+  <dialog id="editDialog">
+    <form id="editForm">
+      <button id="closeEdit" class="close" type="button" aria-label="Schließen">×</button>
+      <p class="eyebrow">BEARBEITEN</p>
+      <h2>Buchung ändern</h2>
+      <label>Name
+        <input id="editGuestName" maxlength="60" required>
+      </label>
+      <label>Beitrag
+        <input id="editItem" maxlength="90" required>
+      </label>
+      <label>Kategorie
+        <select id="editCategory" required>
+          <option value="Herzhaft">Herzhaft</option>
+          <option value="Süß">Süß</option>
+          <option value="Salat">Salat</option>
+          <option value="Nachtisch">Nachtisch</option>
+        </select>
+      </label>
+      <div class="edit-actions">
+        <button id="deleteEntry" class="delete-button" type="button">Buchung löschen</button>
+        <button id="updateEntry" class="primary submit" type="submit">Änderungen speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
